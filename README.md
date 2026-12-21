@@ -4,7 +4,7 @@
 
 基于 [Astro](https://astro.build) + [Fuwari](https://github.com/saicaca/fuwari) 主题搭建，清新卡片风格，支持明暗模式、搜索、归档、RSS。
 
-**在线地址**：https://yurunlelove.github.io/blog/
+**在线地址**：https://yurunlelove.github.io/
 
 ---
 
@@ -32,7 +32,7 @@ pnpm install
 pnpm dev
 ```
 
-打开浏览器访问 **http://localhost:4321/blog/** 即可看到博客。
+打开浏览器访问 **http://localhost:4321/** 即可看到博客。
 
 ### 常用命令
 
@@ -97,7 +97,7 @@ lang: zh_CN                  # 可选，仅当文章语言与站点不同时设�
 1. `git push` 到 `main` 分支
 2. `.github/workflows/deploy.yml` 自动触发
 3. 构建 `dist/` 并部署到 GitHub Pages
-4. 几分钟后访问 https://yurunlelove.github.io/blog/
+4. 几分钟后访问 https://yurunlelove.github.io/
 
 ### 仓库设置（仅需一次）
 
@@ -108,11 +108,11 @@ lang: zh_CN                  # 可选，仅当文章语言与站点不同时设�
 `astro.config.mjs` 里的两个字段必须与新仓库名一致，否则页面资源会 404：
 
 ```js
-site: "https://yurunlelove.github.io/<你的仓库名>",
-base: "/<你的仓库名>",
+site: "https://<用户名>.github.io",
+base: "/",  # 用户主页站点仓库名 = 用户名.github.io
 ```
 
-> 特殊情形：如果仓库名是 `yurunlelove.github.io`（用户主页站点），则 `base` 应改为 `/`。
+> 本项目即用户主页站点：仓库名 `yurunlelove.github.io`、`base` 为 `/`，地址为 `https://yurunlelove.github.io/`。若改成普通项目仓库（如 `blog`），则 `base` 要改为 `/blog`、地址变为 `https://yurunlelove.github.io/blog/`。
 
 ---
 
@@ -124,8 +124,8 @@ base: "/<你的仓库名>",
 # 1. 安装 Node.js 和 pnpm（见「环境要求」）
 
 # 2. 克隆仓库
-git clone https://github.com/yurunlelove/blog.git
-cd blog
+git clone https://github.com/yurunlelove/yurunlelove.github.io.git
+cd yurunlelove.github.io
 
 # 3. 安装依赖并启动
 pnpm install
@@ -143,7 +143,7 @@ pnpm dev
 ## 六、常见问题
 
 **Q：本地 `pnpm dev` 打不开？**
-A：确认访问的是带 base 的地址 `http://localhost:4321/blog/`，不是根路径。
+A：本项目 base 为 `/`，本地访问 `http://localhost:4321/` 即可。
 
 **Q：推送后线上没更新？**
 A：去仓库 **Actions** 标签页看构建是否成功；失败可点开看日志。
